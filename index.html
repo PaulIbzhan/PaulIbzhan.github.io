@@ -1,187 +1,878 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paul Ibzhan JB - Data Analytics Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paul Ibzhan JB Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Business and data analyst across clinical data, synthetic data and BI. Interactive portfolio of Paul Ibzhan JB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: an analyst's workbench. Slim sticky bar, a hero whose chart is the thesis
+   (synthetic data tracking real data), then working demos before the usual CV sections.
+   Two data colours carry meaning everywhere: teal = real, amber = synthetic. */
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --surface-2:#E8EEF2; --ink:#0D1B2A; --muted:#475A6C; --line:#D2DBE3;
+  --accent:#0B6E7A; --accent-ink:#FFFFFF; --warm:#C4620C; --ok:#1E7F4F;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A121C; --surface:#111C29; --surface-2:#182636; --ink:#E8EFF6; --muted:#9DB1C4; --line:#25394C;
+    --accent:#4CC3CF; --accent-ink:#04222A; --warm:#F2A04B; --ok:#58C98F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A121C; --surface:#111C29; --surface-2:#182636; --ink:#E8EFF6; --muted:#9DB1C4; --line:#25394C;
+  --accent:#4CC3CF; --accent-ink:#04222A; --warm:#F2A04B; --ok:#58C98F; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface);color:var(--muted)}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font:800 18px var(--f-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{font:500 13.5px var(--f-body);color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:7px}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--surface-2)}
+.tools{display:flex;gap:8px;margin-left:auto}
+.nav + .tools{margin-left:8px}
+.ibtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13px var(--f-body);padding:7px 11px;border-radius:9px;cursor:pointer}
+.ibtn:hover{border-color:var(--accent)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+@media (max-width:900px){.nav{display:none}.tools{margin-left:auto}}
+@media (max-width:420px){.ibtn .lbl{display:none}}
+
+/* hero */
+.hero{padding-block:52px 44px}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:44px;align-items:center}
+.hero-grid>*{min-width:0}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:28px}}
+.kicker{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(2.7rem,7vw,5rem)/.96 var(--f-display);letter-spacing:-.035em;margin:12px 0 18px;text-wrap:balance}
+.lead{font-size:clamp(1.05rem,2.1vw,1.25rem);line-height:1.5;max-width:46ch;margin:0 0 14px}
+.now{color:var(--muted);max-width:52ch;margin:0 0 24px}
+.now b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14.5px var(--f-body);padding:11px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.hint{font-size:13px;color:var(--muted)}
+.chartcard{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 16px 12px}
+.chartcard canvas{display:block;width:100%;height:290px;touch-action:pan-y;cursor:crosshair}
+.chartmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.keys{display:flex;gap:14px;flex-wrap:wrap}
+.key{display:inline-flex;align-items:center;gap:7px}
+.key::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--warm)}
+.key.real::before{height:3px;border-radius:2px;background:var(--accent)}
+.overlap{font:500 13px var(--f-mono);color:var(--ink)}
+.overlap b{color:var(--accent);font-size:15px}
+
+/* numbers */
+.numbers{border-block:1px solid var(--line);background:var(--surface)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr)}
+.kpi{padding:22px 16px;border-left:1px solid var(--line);min-width:0}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi-n{font:800 clamp(1.9rem,2.7vw,2.4rem)/1 var(--f-display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi-l{font:600 13.5px var(--f-body);margin-top:6px}
+.kpi-d{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi:nth-child(4){border-left:0;padding-left:0}.kpi{border-top:1px solid var(--line)}.kpi:nth-child(-n+3){border-top:0}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-left:1px solid var(--line);border-top:1px solid var(--line)}.kpi:nth-child(odd){border-left:0;padding-left:0}.kpi:nth-child(-n+2){border-top:0}}
+
+/* sections */
+section.s{padding-block:68px;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:10px;margin-bottom:30px;max-width:68ch}
+h2{font:800 clamp(1.8rem,4vw,2.7rem)/1.05 var(--f-display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+
+/* pipeline */
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tab{appearance:none;border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);text-align:left;padding:16px 18px;cursor:pointer;font:inherit;position:relative;min-width:0}
+.tab:first-child{border-left:0}
+.tab b{display:block;font:700 1.15rem var(--f-display);color:var(--ink);letter-spacing:-.01em}
+.tab span{font-size:12.5px}
+.tab[aria-selected="true"]{background:var(--surface-2)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent)}
+.stage{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;padding:26px}
+.stage>*{min-width:0}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.tab{padding:12px}.tab span{display:none}}
+.stage h3{font:700 1.3rem var(--f-display);margin:0 0 8px;letter-spacing:-.01em}
+.stage p{margin:0 0 12px}
+.tag{display:inline-block;font:500 11.5px var(--f-mono);letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.stage-nav{display:flex;gap:8px;margin-top:16px}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.t{border-collapse:collapse;width:100%;font:400 12.5px var(--f-mono);min-width:420px}
+table.t caption{caption-side:top;text-align:left;padding:10px 12px;font:500 12px var(--f-mono);color:var(--muted);border-bottom:1px solid var(--line)}
+table.t th,table.t td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t th{background:var(--surface-2);font-weight:500;color:var(--ink)}
+table.t tr:last-child td{border-bottom:0}
+
+/* lab */
+.lab{display:grid;grid-template-columns:300px 1fr;gap:0}
+.lab>*{min-width:0}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+.controls{padding:22px;border-right:1px solid var(--line);display:grid;gap:16px;align-content:start}
+@media (max-width:860px){.controls{border-right:0;border-bottom:1px solid var(--line)}}
+label.f{display:grid;gap:6px;font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+select,input[type=range],textarea{font:inherit}
+select{padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14.5px var(--f-body);text-transform:none;letter-spacing:0;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rv{font:500 14px var(--f-mono);color:var(--ink);text-transform:none;letter-spacing:0}
+.labout{padding:22px;display:grid;gap:14px}
+.labcanvas{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 10px 6px}
+.labcanvas canvas{display:block;width:100%;height:320px}
+.xl{text-align:center;font:500 12px var(--f-mono);color:var(--muted);margin-top:2px}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center}
+.big{font:800 clamp(2.4rem,5vw,3.4rem)/1 var(--f-display);letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s}
+.sd{font:400 12.5px var(--f-mono);color:var(--muted);display:grid;gap:2px}
+.insight{border-left:3px solid var(--warm);padding:2px 0 2px 14px;margin:0;font-size:14.5px}
+
+/* sql */
+.term{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.term-in{padding:18px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+textarea{width:100%;min-height:62px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--f-mono)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eg{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:400 12.5px var(--f-mono);padding:5px 10px;border-radius:999px;cursor:pointer;text-align:left}
+.eg:hover{border-color:var(--accent);color:var(--ink)}
+.term-out{padding:18px;display:grid;gap:10px}
+.msg{font:400 13px var(--f-mono);color:var(--muted)}
+.msg.err{color:var(--warm)}
+.schema{font:400 12.5px var(--f-mono);color:var(--muted)}
+.schema b{color:var(--ink);font-weight:500}
+table.t.free{min-width:0}
+table.t.free td{white-space:normal;min-width:120px;vertical-align:top}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fchip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:500 13px var(--f-body);padding:6px 13px;border-radius:999px;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.grid>*{min-width:0}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,border-color .15s;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card:hover{border-color:var(--accent)}
+.card h3{font:700 1.2rem/1.15 var(--f-display);margin:0;letter-spacing:-.01em}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.stack{font:400 12px var(--f-mono);color:var(--ink)}
+.go{font:500 13px var(--f-body);text-decoration:none}
+
+/* timeline */
+.tl{display:grid;gap:0}
+.tl-i{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:0 0 34px}
+.tl-i>*{min-width:0}
+@media (max-width:700px){.tl-i{grid-template-columns:1fr;gap:6px}}
+.tl-d{font:500 13px var(--f-mono);color:var(--muted);padding-top:5px}
+.tl-b{border-left:2px solid var(--line);padding-left:24px;position:relative}
+.tl-b::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl-b h3{font:700 1.35rem var(--f-display);margin:0;letter-spacing:-.01em}
+.tl-b .org{color:var(--muted);margin:2px 0 10px}
+.tl-b ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.tl-b li::marker{color:var(--accent)}
+.edu{margin-top:6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+
+/* skills */
+.sk{display:grid;gap:22px}
+.sk-g h3{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--f-body);padding:7px 13px;border-radius:9px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.used{margin-top:18px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;min-height:56px;color:var(--muted)}
+.used b{color:var(--ink)}
+
+/* recognition */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two>*{min-width:0}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.two h3{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ls li{padding:12px 0;border-top:1px solid var(--line)}
+.ls li:first-child{border-top:0;padding-top:0}
+.ls b{font-weight:600}
+.ls span{display:block;color:var(--muted);font-size:14px}
+
+/* contact */
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 18px}
+#emailText{font:800 clamp(1.4rem,4.4vw,2.6rem)/1.1 var(--f-display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+
+/* palette */
+.cmdk{position:fixed;inset:0;z-index:100;background:rgba(5,10,18,.58);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+.cmdk-panel{width:min(580px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+#cmdkInput{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:400 17px var(--f-body);padding:16px 18px;outline:none}
+#cmdkList{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+#cmdkList li{padding:10px 12px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:14.5px}
+#cmdkList li small{font:400 11.5px var(--f-mono);color:var(--muted);white-space:nowrap}
+#cmdkList li[aria-selected="true"]{background:var(--surface-2);color:var(--ink)}
+.cmdk-foot{margin:0;padding:9px 16px;border-top:1px solid var(--line);font:400 12px var(--f-mono);color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font:500 14px var(--f-body);z-index:120}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-    <header>
-        <div class="container header-content">
-            <div class="header-main-flex">
-                <h1>PAUL IBZHAN JB</h1>
-                <div class="header-controls">
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="checkbox">
-                            <input type="checkbox" id="checkbox" />
-                            <div class="slider round">
-                                <i class="fas fa-sun"></i>
-                                <i class="fas fa-moon"></i>
-                            </div>
-                        </label>
-                    </div>
-                    <button class="hamburger-menu" aria-label="Toggle navigation">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-            <p class="tagline">Data Analytics Enthusiast | Turning Data into Actionable Insights</p>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Paul Ibzhan JB</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#pipeline">Pipeline</a><a href="#lab">Synthetic lab</a><a href="#sql">SQL</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="ibtn" id="cmdBtn" type="button" aria-label="Open command palette"><span class="lbl">Jump to</span> <kbd id="kbdHint">Ctrl K</kbd></button>
+      <button class="ibtn" id="themeBtn" type="button" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div id="prog"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Business &amp; data analyst · Chennai</div>
+        <h1>Paul Ibzhan JB</h1>
+        <p class="lead">I work across clinical datasets, synthetic data and BI, and I like showing the working. Everything below runs in your browser.</p>
+        <p class="now"><b>Now:</b> intern at ACL Digital. Programming SDTM → ADaM → TLF, generating synthetic data and benchmarking competitor tools. Open to Business Analyst and Data Analyst roles.</p>
+        <div class="cta">
+          <a class="btn" href="#lab">Try the synthetic data lab</a>
+          <a class="btn ghost" href="#sql">Query my profile with SQL</a>
         </div>
-    </header>
-
-    <main class="container">
-        <section id="about" class="section-reveal">
-            <h2>About Me</h2>
-            <p>Hello! I'm Paul Ibzhan JB, a dedicated Data Analytics enthusiast with a strong foundation in SQL, Power BI, IBM Cognos, R, and Python. My passion lies in transforming complex datasets into clear, actionable insights that drive informed decisions. I thrive on building intuitive dashboards and developing robust analytical solutions that enhance efficiency and uncover opportunities.</p>
-            <p>My journey in data has equipped me with a keen eye for detail, a knack for problem-solving, and the ability to communicate technical findings effectively. I'm constantly exploring new tools and methodologies to stay at the forefront of the data landscape.</p>
-        </section>
-
-        <section id="projects" class="section-reveal">
-            <h2>Projects</h2>
-            <div class="project-grid">
-                <div class="project-card reveal-item" data-delay="100">
-                    <h3><a href="https://github.com/PaulIbzhan/Sentiscope" target="_blank">Sentiscope</a> <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
-                    <p>Developed a sentiment analysis tool to derive insights from text data, combining TextBlob, VADER, and the Google Perspective API for comprehensive analysis.</p>
-                    <p class="technologies">Python, TextBlob, VADER, Google Perspective API</p>
-                </div>
-                <div class="project-card reveal-item" data-delay="200">
-                    <h3><a href="https://resumescreener-bypaul.streamlit.app/" target="_blank">AI-Powered Resume Screener with Bias Detection</a> <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
-                    <p>Streamlined recruitment processes by scoring resumes, detecting bias, and ranking candidates, facilitating efficient one-click Gmail outreach.</p>
-                    <p class="technologies">Python, Streamlit, NLP, Machine Learning</p>
-                </div>
-                <div class="project-card reveal-item" data-delay="300">
-                    <h3><a href="https://github.com/PaulIbzhan/Sales-Analytic-Dashboard-" target="_blank">Sales Analytics Dashboard</a> <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
-                    <p>Designed and implemented an interactive Power BI dashboard to visualize sales performance indicators, enabling data-driven decision-making and identifying optimization opportunities.</p>
-                    <p class="technologies">Power BI, Data Visualization</p>
-                </div>
-                <div class="project-card reveal-item" data-delay="400">
-                    <h3><a href="https://github.com/PaulIbzhan/RegressionHelper/tree/main" target="_blank">RegressionHelper - Comprehensive Regression Analysis Package (Base R)</a> <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
-                    <p>Created an R package for essential regression methods, including Simple, Multiple, and Polynomial regression, to support data analysis tasks.</p>
-                    <p class="technologies">R Programming</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="section-reveal">
-            <h2>Skills & Certifications</h2>
-            <div class="skill-categories">
-                <div class="skill-category reveal-item" data-delay="100">
-                    <h3>Technical Skills</h3>
-                    <ul>
-                        <li>SQL</li>
-                        <li>MS Excel</li>
-                        <li>IBM Cognos</li>
-                        <li>Power BI</li>
-                        <li>Tableau</li>
-                        <li>R Programming</li>
-                        <li>Python</li>
-                        <li>Git, GitHub</li>
-                        <li>Data Visualization</li>
-                    </ul>
-                </div>
-                <div class="skill-category reveal-item" data-delay="200">
-                    <h3>Soft Skills</h3>
-                    <ul>
-                        <li>Written & Verbal Communication</li>
-                        <li>Time Management</li>
-                        <li>Adaptability</li>
-                        <li>Attention to Detail</li>
-                        <li>Leadership</li>
-                    </ul>
-                </div>
-                <div class="skill-category reveal-item" data-delay="300">
-                    <h3>Certifications</h3>
-                    <ul>
-                        <li><a href="https://www.credly.com/badges/e67fe87a-202d-4a89-8cc1-649de7557084/print" target="_blank">GitHub Foundations</a></li>
-                        <li><a href="https://certificates.cs50.io/636752f8-4035-4cfd-93c3-1bf7afe0fead.pdf?size=letter" target="_blank">CS50 R Programming (Harvard)</a></li>
-                        <li><a href="https://certificates.cs50.io/77e25307-c527-4064-8f69-62a684082a57.pdf?size=A4" target="_blank">CS50 SQL (Harvard)</a></li>
-                        <li><a href="https://certificates.cs50.io/781ee3a4-df18-4221-b1ec-8d836f9dcb6b.pdf?size=letter" target="_blank">CS50 Python (Harvard)</a></li>
-                        <li><a href="https://learn.microsoft.com/en-us/users/paulibzhanjb-5671/credentials/certification/azure-ai-fundamentals?tab=credentials-tab" target="_blank">Azure AI Fundamentals (AI‑900)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="section-reveal">
-            <h2>Experience</h2>
-            <div class="job-entry reveal-item" data-delay="100">
-                <h3>Data Analytics Intern <span class="employer">Bloom Info Systems, Chennai</span></h3>
-                <p class="date">June 2024 – July 2024</p>
-                <ul>
-                    <li>Visualized sales performance indicators in a <a href="https://github.com/PaulIbzhan/Sales-Analytic-Dashboard-" target="_blank">Power BI dashboard</a>, analyzing over 10,000 data points.</li>
-                    <li>Improved team decision-making and identified opportunities for optimization, resulting in 50% better insights.</li>
-                </ul>
-            </div>
-            <div class="job-entry reveal-item" data-delay="200">
-                <h3>Data Analytics Intern <span class="employer">ACL Digital, Chennai</span></h3>
-                <p class="date">June 2025 – July 2025</p>
-                <ul>
-                    <li>Engineered an R-based framework leveraging pre-defined rules to automate clinical data imputation.</li>
-                    <li>Lowered manual data processing time by 95% and enhanced data consistency across analytical pipelines.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="education" class="section-reveal">
-            <h2>Education</h2>
-            <div class="reveal-item" data-delay="100">
-                <p><strong>Bachelor of Engineering in Computer Science and Engineering</strong></p>
-                <p>St. Joseph's Institute of Technology, Chennai, Tamil Nadu</p>
-                <p>2022 - 2026 | CGPA: 8.2</p>
-            </div>
-        </section>
-
-        <section id="achievements" class="section-reveal">
-            <h2>Achievements & Activities</h2>
-            <div class="category-group reveal-item" data-delay="100">
-                <h3>Achievements</h3>
-                <ul>
-                    <li><strong>British Airways Data Science Job Simulation (Forage)</strong> - March 2025: Simulated data science activities, analyzing customer reviews and building a model to predict buying behavior.</li>
-                    <li><strong>Deloitte Australia Data Analytics Job Simulation</strong> - March 2025: Completed a hands-on case study in forensic technology and business analytics using Tableau and Excel.</li>
-                    <li><strong>2nd Place in Technical Paper Presentation at SRM-VEC:</strong> Presented "Sentiscope - Sensitivity and Toxicity-Based Comment Classification," showcasing a custom toxicity classification model.</li>
-                    <li><strong>Hackathon Finalist at VIT:</strong> Developed an AI-driven cybersecurity tool using Python and Google Safe Browse API to detect phishing by analyzing text patterns and URLs in real-time.</li>
-                </ul>
-            </div>
-            <div class="category-group reveal-item" data-delay="200">
-                <h3>Extra-Curricular Activities</h3>
-                <ul>
-                    <li><a href="https://mvp.microsoft.com/en-US/studentambassadors/profile/3cd78496-b3ca-459b-b79a-37c92bc9474f" target="_blank"><strong>MLSA Community Lead at SJIT:</strong></a> Mentored 100+ students in certifications and career growth.</li>
-                    <li><strong>Campus Ambassador for IEEE Xtreme 18.0:</strong> Engaged 50+ students in coding competitions.</li>
-                    <li><strong>Internship Supervisor at SJIT:</strong> Trained 300+ students in Python and development best practices.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="contact" class="section-reveal">
-            <h2>Get In Touch</h2>
-            <p class="contact-intro">I'm always open to discussing new projects, collaborations, or opportunities. Feel free to reach out!</p>
-            <div class="contact-links reveal-item" data-delay="100">
-                <a href="mailto:paulibzhansjit@gmail.com?subject=Portfolio%20Inquiry%20from%20Your%20Website"><i class="fa-solid fa-envelope"></i> Email</a>
-                <a href="https://www.linkedin.com/in/paulibzhan/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-                <a href="https://github.com/PaulIbzhan" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-                <a href="paul_ibzhan_resume.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2025 Paul Ibzhan JB. All rights reserved.</p>
+        <p class="hint" style="margin:14px 0 0">Tip: press <kbd class="kk">Ctrl K</kbd> to jump anywhere.</p>
+      </div>
+      <div class="chartcard">
+        <canvas id="heroCanvas" aria-label="Animated chart: synthetic data bars following a real data curve" role="img"></canvas>
+        <div class="chartmeta">
+          <div class="keys"><span class="key real">Real</span><span class="key">Synthetic</span></div>
+          <div class="overlap">overlap <b id="heroOverlap">90%</b></div>
         </div>
-    </footer>
+        <div class="note" style="margin-top:6px">Simulated data. Move your cursor over the chart to shift the real distribution and watch the synthetic data follow.</div>
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <section class="numbers" aria-label="Key numbers">
+    <div class="wrap kpis">
+      <div class="kpi"><div class="kpi-n" data-to="944">944</div><div class="kpi-l">subjects</div><div class="kpi-d">COVID vaccine pilot study programmed end to end</div></div>
+      <div class="kpi"><div class="kpi-n" data-to="95" data-suf="%">95%</div><div class="kpi-l">less manual processing</div><div class="kpi-d">Imputation workflows automated in R and SQL</div></div>
+      <div class="kpi"><div class="kpi-n">86–90%</div><div class="kpi-l">statistical match</div><div class="kpi-d">Synthetic data checked against its source</div></div>
+      <div class="kpi"><div class="kpi-n" data-to="12">12</div><div class="kpi-l">competitor tools</div><div class="kpi-d">Benchmarked, one 4-slide brief per company</div></div>
+      <div class="kpi"><div class="kpi-n" data-to="7">7</div><div class="kpi-l">module AI curriculum</div><div class="kpi-d">Built for the whole organisation</div></div>
+      <div class="kpi"><div class="kpi-n" data-to="300" data-suf="+">300+</div><div class="kpi-l">students trained</div><div class="kpi-d">Python and data analysis, as internship supervisor</div></div>
+    </div>
+  </section>
+
+  <section class="s" id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Clinical programming</div>
+        <h2>From collected data to the tables a study team reads</h2>
+        <p>For the pilot study I programmed all three layers. Step through them. The rows are dummy values that show the structure only. No study data appears on this page.</p>
+      </div>
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Pipeline stages" id="tabs"></div>
+        <div class="stage" id="stage" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="lab">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Synthetic data lab</div>
+        <h2>Does the synthetic data look like the real thing?</h2>
+        <p>I generate synthetic data with Python (SDV) and R (synthpop), then check it against the source. This is a small version of that check. Pick a shape, pick a method and watch the overlap change.</p>
+      </div>
+      <div class="panel lab">
+        <div class="controls">
+          <label class="f" for="labDist">Real data looks like
+            <select id="labDist">
+              <option value="normal">Age: symmetric</option>
+              <option value="skew">Lab value: right-skewed</option>
+              <option value="bimodal">Biomarker: two groups</option>
+            </select>
+          </label>
+          <label class="f" for="labMethod">Generator
+            <select id="labMethod">
+              <option value="gaussian">Gaussian fit (mean and SD)</option>
+              <option value="smoothed">Smoothed bootstrap</option>
+            </select>
+          </label>
+          <label class="f" for="labN">Records <span class="rv" id="labNv">2,000</span>
+            <input id="labN" type="range" min="200" max="10000" step="100" value="2000">
+          </label>
+          <button class="btn" id="labGo" type="button">Generate again</button>
+          <p class="note" style="margin:0">Simulated data and a simple overlap score (histogram intersection). It is not the data or the metric from my project.</p>
+        </div>
+        <div class="labout">
+          <div class="stats">
+            <div><div class="big" id="labOv">0%</div><div class="meter"><i id="labBar"></i></div></div>
+            <div class="sd" id="labSd"></div>
+          </div>
+          <div class="labcanvas">
+            <canvas id="labCanvas" aria-label="Histogram of synthetic data against the real data curve" role="img"></canvas>
+            <div class="xl" id="labX">value</div>
+          </div>
+          <div class="keys"><span class="key real">Real data</span><span class="key">Synthetic data</span></div>
+          <p class="insight" id="labInsight"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="sql">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Ask the portfolio</div>
+        <h2>Query my profile with SQL</h2>
+        <p>My experience, projects, skills and certificates are tables. Write a query or pick an example. Supports SELECT, WHERE (with AND), ORDER BY, LIMIT and COUNT(*).</p>
+      </div>
+      <div class="term">
+        <div class="term-in">
+          <div class="schema" id="schema"></div>
+          <textarea id="sqlIn" spellcheck="false" aria-label="SQL query">SELECT role, org, impact FROM experience ORDER BY start DESC</textarea>
+          <div class="row">
+            <button class="btn" id="sqlRun" type="button">Run query</button>
+            <span class="hint">Ctrl Enter also runs it</span>
+          </div>
+          <div class="row" id="egs"></div>
+        </div>
+        <div class="term-out"><div class="msg" id="sqlMsg"></div><div class="tscroll" id="sqlOut"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Projects</div>
+        <h2>Things I have built</h2>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="grid" id="projects"></div>
+    </div>
+  </section>
+
+  <section class="s" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Experience</div>
+        <h2>Where I have worked</h2>
+      </div>
+      <div class="tl" id="tl"></div>
+      <div class="edu"><div><b>B.E. Computer Science and Engineering</b><br><span class="note">St. Joseph's Institute of Technology, Chennai</span></div><div class="mono note">2022 – 2026 · CGPA 8.3</div></div>
+    </div>
+  </section>
+
+  <section class="s" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Skills</div>
+        <h2>Each skill points to where I used it</h2>
+        <p>Select a skill to see the work behind it.</p>
+      </div>
+      <div class="sk" id="sk"></div>
+      <div class="used" id="used" aria-live="polite">Nothing selected yet. Try <b>SDTM</b> or <b>Power BI</b>.</div>
+    </div>
+  </section>
+
+  <section class="s" id="recognition">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Recognition and community</div>
+        <h2>Papers, posters and people</h2>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Publications and awards</h3>
+          <ul class="ls">
+            <li><b>Published at IEEE ICECONF 2025</b><span>Sentiscope: Toxicity-Based Comment Analysis Using NLP and Hybrid Deep Learning Models</span></li>
+            <li><b>Poster, CONSPIC 2026 (IASCT)</b><span>SentiBot, an AI-powered NLP framework for protocol deviation detection in clinical trials</span></li>
+            <li><b>Poster, CONSPIC 2025</b><span>Automated analytical pipelines</span></li>
+            <li><b>2nd place, paper presentation at SRM-VEC</b><span>Sensitivity and toxicity-based comment classification</span></li>
+            <li><b>Finalist, VIT hackathon</b><span>AI phishing detection using Python and the Google Safe Browse API</span></li>
+            <li><b>Job simulations, March 2025</b><span>British Airways data science (Forage). Deloitte Australia data analytics, with Tableau and Excel.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Community</h3>
+          <ul class="ls">
+            <li><b><a href="https://mvp.microsoft.com/en-US/studentambassadors/profile/3cd78496-b3ca-459b-b79a-37c92bc9474f" target="_blank" rel="noopener">Microsoft Learn Student Ambassador</a>, Community Lead</b><span>Mentored 100+ students on certifications and careers</span></li>
+            <li><b>Campus Ambassador, IEEE Xtreme 18.0</b><span>Coordinated 50+ students for competitive programming</span></li>
+            <li><b>Internship Supervisor, SJIT</b><span>Trained 300+ students in Python, data analysis and development basics</span></li>
+          </ul>
+          <h3 style="margin-top:26px">Certificates</h3>
+          <ul class="ls" id="certs"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Contact</div>
+        <h2>Hiring for a Business or Data Analyst role?</h2>
+      </div>
+      <div class="mail"><span id="emailText">paulibzhansjit@gmail.com</span><button class="btn" id="copyMail" type="button">Copy email</button></div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/paulibzhan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/PaulIbzhan" target="_blank" rel="noopener">GitHub</a>
+        <a href="paul_ibzhan_resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Paul Ibzhan JB</span></div></footer>
+
+<div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmdk-panel">
+    <input id="cmdkInput" type="text" placeholder="Jump to a section or run an action" autocomplete="off" aria-label="Search commands">
+    <ul id="cmdkList" role="listbox"></ul>
+    <p class="cmdk-foot">↑ ↓ to move · Enter to select · Esc to close</p>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))};
+var safe=function(fn){try{return fn()}catch(e){return null}};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var root=document.documentElement;
+
+/* ---------- data ---------- */
+var EXP=[
+ {org:'ACL Digital, Chennai',role:'Business & Data Analyst Intern',start:'2026-06',end:'present',dates:'Jun 2026 – now',
+  focus:'Clinical programming, synthetic data, market research',impact:'944-subject pilot study; 10,000 synthetic records; 12 tools benchmarked',
+  bullets:['<b>Generated 10,000 synthetic records</b> with Python (SDV) and R (synthpop) for testing and demos, and validated that statistical properties matched the source by <b>86–90%</b>.',
+   '<b>Completed an end-to-end COVID vaccine pilot study</b> on <b>944 subjects</b>, programming <b>SDTM → ADaM → TLF</b> to deliver reports, tables, figures and listings.',
+   '<b>Benchmarked 12 competitor solutions and tools</b> through market research, with a 4-slide deck per company to support comparison.',
+   '<b>Designed an AI learning curriculum (7 modules)</b> for the whole organisation, and produced 10+ posters and 20+ media assets for management.',
+   '<b>Delivered 2 knowledge-sharing sessions</b> (synthetic data and RWE; PHUSE SDE takeaways) to 70 attendees each. Coordinated CONSPIC 2026 and led brainstorming and group activities.']},
+ {org:'ACL Digital, Chennai',role:'Data Analytics Intern',start:'2025-06',end:'2025-07',dates:'Jun – Jul 2025',
+  focus:'Statistical imputation, workflow automation',impact:'95% less manual processing time',
+  bullets:['<b>Built rule-based statistical imputation models</b> for large clinical datasets, using regression logic and probabilistic reasoning to resolve missing and partial data.',
+   '<b>Automated analytical workflows</b> in R and SQL, cutting manual processing time by <b>95%</b>.',
+   'Validated outputs with domain stakeholders to meet data governance and quality standards.']},
+ {org:'Bloom Info Systems, Chennai',role:'Data Analytics Intern',start:'2024-06',end:'2024-07',dates:'Jun – Jul 2024',
+  focus:'Exploratory analysis, reporting',impact:'10,000+ records analysed; 50% better reporting efficiency',
+  bullets:['<b>Analysed 10,000+ records</b> to find trends, correlations and performance drivers.',
+   '<b>Improved reporting efficiency by 50%</b> by turning business questions into analyses, and presented the findings to management.']}
+];
+var PROJECTS=[
+ {name:'Sentiscope',domain:'nlp',tag:'NLP',summary:'Sentiment and toxicity analysis for comments. Combines TextBlob, VADER and the Google Perspective API across 5,000+ text records. The basis of my IEEE ICECONF 2025 paper.',stack:'Python, TextBlob, VADER, Perspective API',url:'https://github.com/PaulIbzhan/Sentiscope'},
+ {name:'AI Resume Screener',domain:'nlp',tag:'NLP',summary:'Scores and ranks resumes, flags biased wording and supports one-click Gmail outreach. Runs live.',stack:'Python, Streamlit, NLP, ML',url:'https://resumescreener-bypaul.streamlit.app/'},
+ {name:'Sales Analytics Dashboard',domain:'bi',tag:'BI',summary:'Dashboards tracking 15+ KPIs in Power BI and Tableau, built to find the best-performing region and where to optimise.',stack:'Power BI, Tableau',url:'https://github.com/PaulIbzhan/Sales-Analytic-Dashboard-'},
+ {name:'RegressionHelper',domain:'stats',tag:'Stats',summary:'A base R package covering simple, multiple and polynomial regression.',stack:'R',url:'https://github.com/PaulIbzhan/RegressionHelper'},
+ {name:'FinSight',domain:'finance',tag:'Finance',summary:'Financial analytics on 12+ months of transactions. Surfaces spending trends and anomalies.',stack:'Python, Pandas, SQLite',url:'https://github.com/PaulIbzhan'}
+];
+var SKILLS=[
+ {skill:'Python',category:'Languages',used_in:'Synthetic data with SDV, Sentiscope, FinSight, Resume Screener'},
+ {skill:'R',category:'Languages',used_in:'synthpop, imputation workflows, RegressionHelper'},
+ {skill:'SQL',category:'Languages',used_in:'Workflow automation at ACL Digital, CS50 SQL'},
+ {skill:'SDTM',category:'Clinical',used_in:'COVID vaccine pilot study, 944 subjects'},
+ {skill:'ADaM',category:'Clinical',used_in:'COVID vaccine pilot study, 944 subjects'},
+ {skill:'TLF',category:'Clinical',used_in:'Reports, tables, figures and listings for the pilot study'},
+ {skill:'Synthetic data',category:'Clinical',used_in:'10,000 records with SDV and synthpop, validated at 86-90%'},
+ {skill:'RWE',category:'Clinical',used_in:'Workshop, plus a knowledge-sharing session to 70 attendees'},
+ {skill:'Excel',category:'BI & reporting',used_in:'Deloitte Australia data analytics job simulation'},
+ {skill:'Power BI',category:'BI & reporting',used_in:'Sales Analytics Dashboard'},
+ {skill:'Tableau',category:'BI & reporting',used_in:'Sales Analytics Dashboard, Deloitte job simulation'},
+ {skill:'EDA',category:'Analytics',used_in:'Bloom Info Systems, 10,000+ records'},
+ {skill:'Regression',category:'Analytics',used_in:'Imputation logic at ACL Digital, RegressionHelper'},
+ {skill:'Statistical imputation',category:'Analytics',used_in:'Rule-based models for clinical datasets, ACL Digital 2025'},
+ {skill:'Market research',category:'Analytics',used_in:'Benchmark of 12 competitor solutions'},
+ {skill:'NLP',category:'Analytics',used_in:'Sentiscope, SentiBot poster, Resume Screener'},
+ {skill:'Pandas',category:'Tools',used_in:'FinSight'},
+ {skill:'SQLite',category:'Tools',used_in:'FinSight'},
+ {skill:'Streamlit',category:'Tools',used_in:'AI Resume Screener'},
+ {skill:'Git and GitHub',category:'Tools',used_in:'All projects, GitHub Foundations certificate'}
+];
+var CERTS=[
+ {name:'GitHub Foundations',issuer:'GitHub',url:'https://www.credly.com/badges/e67fe87a-202d-4a89-8cc1-649de7557084/print'},
+ {name:'CS50 SQL',issuer:'Harvard University',url:'https://certificates.cs50.io/77e25307-c527-4064-8f69-62a684082a57.pdf'},
+ {name:'CS50 Python',issuer:'Harvard University',url:'https://certificates.cs50.io/781ee3a4-df18-4221-b1ec-8d836f9dcb6b.pdf'},
+ {name:'CS50 R Programming',issuer:'Harvard University',url:'https://certificates.cs50.io/636752f8-4035-4cfd-93c3-1bf7afe0fead.pdf'},
+ {name:'Azure AI Fundamentals (AI-900)',issuer:'Microsoft',url:'https://learn.microsoft.com/en-us/users/paulibzhanjb-5671/credentials/certification/azure-ai-fundamentals'}
+];
+var SQL_TABLES={
+ experience:EXP.map(function(e){return {org:e.org,role:e.role,start:e.start,end:e.end,focus:e.focus,impact:e.impact}}),
+ projects:PROJECTS.map(function(p){return {name:p.name,domain:p.domain,stack:p.stack,summary:p.summary,url:p.url}}),
+ skills:SKILLS,
+ certs:CERTS
+};
+
+/* ---------- theme ---------- */
+var COL={};
+function readColors(){var cs=getComputedStyle(root);['accent','warm','ink','muted','line'].forEach(function(k){COL[k]=cs.getPropertyValue('--'+k).trim()})}
+var savedTheme=safe(function(){return localStorage.getItem('pj-theme')});
+if(savedTheme==='dark'||savedTheme==='light'){root.setAttribute('data-theme',savedTheme)}
+function effTheme(){var t=root.getAttribute('data-theme');if(t)return t;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+function toggleTheme(){var n=effTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',n);safe(function(){localStorage.setItem('pj-theme',n)})}
+$('#themeBtn').addEventListener('click',toggleTheme);
+readColors();
+var redrawers=[];
+function redrawAll(){readColors();redrawers.forEach(function(f){f()})}
+new MutationObserver(redrawAll).observe(root,{attributes:true,attributeFilter:['data-theme']});
+safe(function(){window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll)});
+
+/* ---------- chart ---------- */
+function drawChart(cv,real,syn,o){
+  o=o||{};
+  var dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  var L=o.axis?42:8,R=8,T=12,B=o.axis?26:12,pw=w-L-R,ph=h-T-B,n=real.length;
+  var ymax=(Math.max.apply(null,real.concat(syn))*1.15)||1,bw=pw/n,i;
+  c.strokeStyle=COL.line;c.lineWidth=1;c.beginPath();
+  for(i=0;i<=4;i++){var y=Math.round(T+ph*i/4)+.5;c.moveTo(L,y);c.lineTo(L+pw,y)}
+  c.stroke();
+  c.fillStyle=COL.warm;c.globalAlpha=.84;
+  for(i=0;i<n;i++){var bh=syn[i]/ymax*ph;c.fillRect(L+i*bw+bw*.09,T+ph-bh,bw*.82,bh)}
+  c.globalAlpha=1;
+  c.strokeStyle=COL.accent;c.lineWidth=2.4;c.lineJoin='round';c.beginPath();
+  for(i=0;i<n;i++){var x=L+(i+.5)*bw,yy=T+ph-real[i]/ymax*ph;if(i)c.lineTo(x,yy);else c.moveTo(x,yy)}
+  c.stroke();
+  if(o.axis){
+    c.fillStyle=COL.muted;c.font='11px "IBM Plex Mono",monospace';
+    c.textAlign='right';c.textBaseline='middle';
+    for(i=0;i<=4;i++){c.fillText((ymax*(4-i)/4*100).toFixed(1)+'%',L-6,T+ph*i/4)}
+    c.textAlign='center';c.textBaseline='alphabetic';
+    for(i=0;i<o.ticks.length;i++){c.fillText(o.ticks[i],L+pw*i/(o.ticks.length-1),h-8)}
+  }
+}
+
+/* ---------- hero chart ---------- */
+(function(){
+  var cv=$('#heroCanvas');if(!cv)return;
+  var N=44,shift=0,shiftT=0,pointer=false,visible=true,lastRe=0;
+  var real=[],cur=[],tgt=[],i;
+  for(i=0;i<N;i++){real.push(0);cur.push(0);tgt.push(0)}
+  var g=function(x,m,s){return Math.exp(-.5*Math.pow((x-m)/s,2))};
+  function dens(){var s=0,k;for(k=0;k<N;k++){var x=k/(N-1);real[k]=.62*g(x,.36+shift,.1)+.38*g(x,.7+shift*.8,.13);s+=real[k]}for(k=0;k<N;k++)real[k]/=s}
+  function resample(){var s=0,k;for(k=0;k<N;k++){tgt[k]=Math.max(0,real[k]*(1+(Math.random()-.5)*.55));s+=tgt[k]}for(k=0;k<N;k++)tgt[k]/=s}
+  function overlap(){var sc=0,k,o=0;for(k=0;k<N;k++)sc+=cur[k];if(!sc)return 0;for(k=0;k<N;k++)o+=Math.min(cur[k]/sc,real[k]);return o}
+  var ov=$('#heroOverlap');
+  function draw(){drawChart(cv,real,cur);ov.textContent=Math.round(overlap()*100)+'%'}
+  dens();resample();for(i=0;i<N;i++)cur[i]=tgt[i];draw();
+  redrawers.push(draw);
+  window.addEventListener('resize',draw);
+  var wrap=cv.parentNode;
+  wrap.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();pointer=true;shiftT=((e.clientX-r.left)/r.width-.5)*.34;if(reduce){shift=shiftT;dens();resample();for(var k=0;k<N;k++)cur[k]=tgt[k];draw()}});
+  wrap.addEventListener('pointerleave',function(){pointer=false});
+  if(reduce)return;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv)}
+  function loop(ts){
+    if(visible&&!document.hidden){
+      if(!pointer)shiftT=Math.sin(ts/3600)*.07;
+      shift+=(shiftT-shift)*.07;dens();
+      if(ts-lastRe>650){resample();lastRe=ts}
+      for(var k=0;k<N;k++)cur[k]+=(tgt[k]-cur[k])*.16;
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- counters ---------- */
+(function(){
+  var els=$$('.kpi-n[data-to]');
+  if(reduce||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      var el=e.target,to=+el.getAttribute('data-to'),suf=el.getAttribute('data-suf')||'',t0=performance.now();
+      (function step(t){var p=clamp((t-t0)/1100,0,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step);else el.textContent=to+suf})(t0);
+    });
+  },{threshold:.6});
+  els.forEach(function(el){io.observe(el)});
+})();
+
+/* ---------- pipeline ---------- */
+(function(){
+  var STAGES=[
+   {id:'SDTM',sub:'Standardise',what:'Study Data Tabulation Model. Collected data is reorganised into standard domains such as DM (demographics), AE (adverse events) and LB (labs), with controlled variable names.',did:'Programmed the SDTM layer for the 944-subject pilot study.',
+    cap:'DM domain · dummy rows',cols:['USUBJID','AGE','SEX','ARM','RFSTDTC'],rows:[['XXX-001','34','F','VACCINE','2026-01-14'],['XXX-002','61','M','PLACEBO','2026-01-14'],['XXX-003','47','F','VACCINE','2026-01-15']]},
+   {id:'ADaM',sub:'Derive',what:'Analysis Data Model. Analysis-ready datasets built from SDTM. ADSL holds one row per subject, with derived flags and groupings that the outputs rely on.',did:'Derived the analysis datasets from SDTM.',
+    cap:'ADSL · dummy rows',cols:['USUBJID','AGE','AGEGR1','TRT01P','SAFFL'],rows:[['XXX-001','34','<65','VACCINE','Y'],['XXX-002','61','<65','PLACEBO','Y'],['XXX-003','47','<65','VACCINE','Y']]},
+   {id:'TLF',sub:'Report',what:'Tables, listings and figures. The outputs a study team actually reads: summary tables, subject listings and plots, all generated from the ADaM datasets.',did:'Delivered the reports, tables, figures and listings.',
+    cap:'Table 1 shell · placeholders, no data',cols:['Characteristic','Vaccine (N=xx)','Placebo (N=xx)'],rows:[['Age, mean (SD)','xx.x (x.x)','xx.x (x.x)'],['Female, n (%)','xx (xx.x%)','xx (xx.x%)'],['Age <65, n (%)','xx (xx.x%)','xx (xx.x%)']]}
+  ];
+  var tabs=$('#tabs'),stage=$('#stage'),cur=0;
+  function table(s){return '<div class="tscroll"><table class="t"><caption>'+esc(s.cap)+'</caption><thead><tr>'+s.cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+s.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+  function show(i){
+    cur=(i+STAGES.length)%STAGES.length;var s=STAGES[cur];
+    $$('.tab',tabs).forEach(function(b,k){b.setAttribute('aria-selected',k===cur?'true':'false');b.tabIndex=k===cur?0:-1});
+    stage.innerHTML='<div><span class="tag">Step '+(cur+1)+' of '+STAGES.length+'</span><h3 style="margin-top:12px">'+esc(s.id)+'</h3><p>'+esc(s.what)+'</p><p><b>My part:</b> '+esc(s.did)+'</p><div class="stage-nav"><button class="btn ghost" id="pPrev" type="button">Back</button><button class="btn" id="pNext" type="button">'+(cur===STAGES.length-1?'Start over':'Next layer')+'</button></div></div><div>'+table(s)+'</div>';
+    $('#pPrev').onclick=function(){show(cur-1)};$('#pNext').onclick=function(){show(cur+1)};
+  }
+  STAGES.forEach(function(s,k){
+    var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');
+    b.innerHTML='<b>'+esc(s.id)+'</b><span>'+esc(s.sub)+'</span>';
+    b.addEventListener('click',function(){show(k)});
+    b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(cur+1);$$('.tab',tabs)[cur].focus()}if(e.key==='ArrowLeft'){show(cur-1);$$('.tab',tabs)[cur].focus()}});
+    tabs.appendChild(b);
+  });
+  show(0);
+})();
+
+/* ---------- synthetic lab ---------- */
+(function(){
+  var cv=$('#labCanvas');if(!cv)return;
+  var seed=7;
+  function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function randn(r){var u=0,v;while(u===0)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+  var DISTS={
+    normal:{label:'Age (years)',gen:function(r){return clamp(54+11*randn(r),18,90)}},
+    skew:{label:'ALT-like lab value (U/L)',gen:function(r){return Math.exp(Math.log(18)+.55*randn(r))}},
+    bimodal:{label:'Biomarker level (arbitrary units)',gen:function(r){return r()<.55?30+6*randn(r):62+8*randn(r)}}
+  };
+  function mean(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length}
+  function sd(a,m){var s=0;for(var i=0;i<a.length;i++)s+=Math.pow(a[i]-m,2);return Math.sqrt(s/(a.length-1))}
+  var state=null,BINS=32;
+  function hist(a,lo,hi){var h=new Array(BINS).fill(0),k;for(k=0;k<a.length;k++){var b=Math.min(BINS-1,Math.floor((a[k]-lo)/(hi-lo)*BINS));h[b]++}return h.map(function(c){return c/a.length})}
+  function run(){
+    seed++;var r=mul(seed*9973),dist=DISTS[$('#labDist').value],method=$('#labMethod').value,n=+$('#labN').value,i;
+    var real=[],syn=[];
+    for(i=0;i<n;i++)real.push(dist.gen(r));
+    var m=mean(real),s=sd(real,m);
+    if(method==='gaussian'){for(i=0;i<n;i++)syn.push(m+s*randn(r))}
+    else{
+      var sorted=real.slice().sort(function(a,b){return a-b}),iqr=sorted[Math.floor(n*.75)]-sorted[Math.floor(n*.25)],h=.9*Math.min(s,iqr/1.34)*Math.pow(n,-.2);
+      for(i=0;i<n;i++)syn.push(real[Math.floor(r()*n)]+h*randn(r));
+    }
+    var all=real.concat(syn),lo=Infinity,hi=-Infinity;
+    for(i=0;i<all.length;i++){if(all[i]<lo)lo=all[i];if(all[i]>hi)hi=all[i]}
+    var hr=hist(real,lo,hi),hs=hist(syn,lo,hi),ov=0;
+    for(i=0;i<BINS;i++)ov+=Math.min(hr[i],hs[i]);
+    var ms=mean(syn),ss=sd(syn,ms);
+    var ticks=[];for(i=0;i<5;i++)ticks.push((lo+(hi-lo)*i/4).toFixed(0));
+    state={hr:hr,hs:hs,ticks:ticks};
+    $('#labOv').textContent=Math.round(ov*100)+'%';
+    $('#labBar').style.width=Math.round(ov*100)+'%';
+    $('#labX').textContent=dist.label;
+    $('#labSd').innerHTML='<span>real: mean '+m.toFixed(1)+' · SD '+s.toFixed(1)+'</span><span>synthetic: mean '+ms.toFixed(1)+' · SD '+ss.toFixed(1)+'</span><span>'+n.toLocaleString()+' records each</span>';
+    var t;
+    if(method==='gaussian'){t=$('#labDist').value==='normal'?'A Gaussian fit works well when the real data is roughly bell-shaped. The score is high because the assumption holds.':'A single Gaussian cannot follow a skewed or two-peaked shape, so the overlap drops. This is why I compare synthetic data with the source instead of trusting the generator.'}
+    else{t='A smoothed bootstrap follows the real shape closely, but it re-uses real records plus noise, which can leak private rows. Tools like SDV and synthpop learn a model instead. Fidelity and privacy both need checking.'}
+    $('#labInsight').textContent=t;
+    draw();
+  }
+  function draw(){if(state)drawChart(cv,state.hr,state.hs,{axis:true,ticks:state.ticks})}
+  redrawers.push(draw);window.addEventListener('resize',draw);
+  $('#labN').addEventListener('input',function(){$('#labNv').textContent=(+this.value).toLocaleString();run()});
+  $('#labDist').addEventListener('change',run);$('#labMethod').addEventListener('change',run);$('#labGo').addEventListener('click',run);
+  run();
+})();
+
+/* ---------- sql console ---------- */
+var EXAMPLES=[
+ "SELECT role, org, impact FROM experience ORDER BY start DESC",
+ "SELECT name, summary FROM projects WHERE domain = 'nlp'",
+ "SELECT skill, used_in FROM skills WHERE category = 'Clinical'",
+ "SELECT COUNT(*) FROM skills WHERE category = 'Analytics'",
+ "SELECT name, issuer FROM certs WHERE issuer LIKE '%Harvard%'"
+];
+function sqlRun(raw){
+  var q=raw.trim().replace(/;\s*$/,'');
+  var m=q.match(/^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(.+?))?(?:\s+order\s+by\s+(\w+)(?:\s+(asc|desc))?)?(?:\s+limit\s+(\d+))?$/i);
+  if(!m)throw new Error("Could not read that query. Form: SELECT cols FROM table [WHERE col = 'x'] [ORDER BY col] [LIMIT n]");
+  var colsRaw=m[1].trim(),tname=m[2].toLowerCase(),where=m[3],orderCol=m[4],dir=m[5],limit=m[6];
+  var tbl=SQL_TABLES[tname];
+  if(!tbl)throw new Error('Unknown table "'+m[2]+'". Tables: '+Object.keys(SQL_TABLES).join(', '));
+  var all=Object.keys(tbl[0]);
+  function resolve(c){var f=all.filter(function(a){return a.toLowerCase()===c.toLowerCase()})[0];if(!f)throw new Error('Unknown column "'+c+'" in '+tname+'. Columns: '+all.join(', '));return f}
+  var rows=tbl.slice();
+  if(where){
+    var conds=where.split(/\s+and\s+(?=(?:[^']*'[^']*')*[^']*$)/i).map(function(s){
+      var c=s.trim().match(/^(\w+)\s*(<=|>=|<>|!=|=|<|>|like)\s*('([^']*)'|"([^"]*)"|-?\d+(?:\.\d+)?)$/i);
+      if(!c)throw new Error("Could not read condition: "+s.trim());
+      var val=c[4]!==undefined?c[4]:(c[5]!==undefined?c[5]:c[3]);
+      var o={col:resolve(c[1]),op:c[2].toLowerCase(),val:val};
+      if(o.op==='like')o.re=new RegExp('^'+val.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.')+'$','i');
+      return o;
+    });
+    rows=rows.filter(function(row){return conds.every(function(c){
+      var v=String(row[c.col]);
+      if(c.op==='like')return c.re.test(v);
+      if(c.op==='=')return v.toLowerCase()===c.val.toLowerCase();
+      if(c.op==='!='||c.op==='<>')return v.toLowerCase()!==c.val.toLowerCase();
+      var a=parseFloat(v),b=parseFloat(c.val),d=(!isNaN(a)&&!isNaN(b))?a-b:v.localeCompare(c.val);
+      return c.op==='>'?d>0:c.op==='<'?d<0:c.op==='>='?d>=0:d<=0;
+    })});
+  }
+  if(orderCol){var oc=resolve(orderCol),sign=(dir&&dir.toLowerCase()==='desc')?-1:1;rows.sort(function(a,b){return sign*String(a[oc]).localeCompare(String(b[oc]),undefined,{numeric:true})})}
+  if(limit)rows=rows.slice(0,+limit);
+  if(/^count\(\*\)$/i.test(colsRaw))return {cols:['count'],rows:[{count:rows.length}]};
+  var cols=colsRaw==='*'?all:colsRaw.split(',').map(function(c){return resolve(c.trim())});
+  return {cols:cols,rows:rows};
+}
+(function(){
+  var out=$('#sqlOut'),msg=$('#sqlMsg'),inp=$('#sqlIn');
+  $('#schema').innerHTML=Object.keys(SQL_TABLES).map(function(k){return '<b>'+k+'</b>('+Object.keys(SQL_TABLES[k][0]).join(', ')+')'}).join('<br>');
+  function cell(v){var s=String(v);if(/^https?:\/\//.test(s))return '<a href="'+esc(s)+'" target="_blank" rel="noopener">'+esc(s.replace(/^https?:\/\/(www\.)?/,''))+'</a>';return esc(s)}
+  function exec(q){
+    if(q!==undefined)inp.value=q;
+    try{
+      var r=sqlRun(inp.value);
+      msg.className='msg';msg.textContent=r.rows.length+(r.rows.length===1?' row':' rows');
+      out.innerHTML=r.rows.length?'<table class="t free"><thead><tr>'+r.cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+r.rows.map(function(row){return '<tr>'+r.cols.map(function(c){return '<td>'+cell(row[c])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'';
+    }catch(e){msg.className='msg err';msg.textContent=e.message;out.innerHTML=''}
+  }
+  window.__sqlExec=exec;
+  EXAMPLES.forEach(function(q){var b=document.createElement('button');b.type='button';b.className='eg';b.textContent=q;b.addEventListener('click',function(){exec(q)});$('#egs').appendChild(b)});
+  $('#sqlRun').addEventListener('click',function(){exec()});
+  inp.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();exec()}});
+  exec();
+})();
+
+/* ---------- projects ---------- */
+(function(){
+  var tags=['All'].concat(PROJECTS.map(function(p){return p.tag}).filter(function(t,i,a){return a.indexOf(t)===i}));
+  var f=$('#filters'),grid=$('#projects'),sel='All';
+  function render(){
+    $$('.fchip',f).forEach(function(b){b.setAttribute('aria-pressed',b.textContent===sel?'true':'false')});
+    grid.innerHTML=PROJECTS.filter(function(p){return sel==='All'||p.tag===sel}).map(function(p){
+      return '<article class="card"><span class="tag" style="align-self:flex-start">'+esc(p.tag)+'</span><h3><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a></h3><p>'+esc(p.summary)+'</p><div class="stack">'+esc(p.stack)+'</div><a class="go" href="'+esc(p.url)+'" target="_blank" rel="noopener">View ↗</a></article>';
+    }).join('');
+    if(window.matchMedia('(hover:hover)').matches&&!reduce){
+      $$('.card',grid).forEach(function(c){
+        c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5))*7+'deg')});
+        c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
+      });
+    }
+  }
+  tags.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='fchip';b.textContent=t;b.addEventListener('click',function(){sel=t;render()});f.appendChild(b)});
+  render();
+})();
+
+/* ---------- experience ---------- */
+$('#tl').innerHTML=EXP.map(function(e){
+  return '<div class="tl-i"><div class="tl-d">'+esc(e.dates)+'</div><div class="tl-b"><h3>'+esc(e.role)+'</h3><div class="org">'+esc(e.org)+'</div><ul>'+e.bullets.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul></div></div>';
+}).join('');
+
+/* ---------- skills ---------- */
+(function(){
+  var cats=SKILLS.map(function(s){return s.category}).filter(function(c,i,a){return a.indexOf(c)===i});
+  $('#sk').innerHTML=cats.map(function(c){
+    return '<div class="sk-g"><h3>'+esc(c)+'</h3><div class="chips">'+SKILLS.filter(function(s){return s.category===c}).map(function(s){return '<button type="button" class="chip" aria-pressed="false" data-s="'+esc(s.skill)+'">'+esc(s.skill)+'</button>'}).join('')+'</div></div>';
+  }).join('');
+  $('#sk').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    var name=b.getAttribute('data-s'),s=SKILLS.filter(function(x){return x.skill===name})[0];
+    $$('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+    $('#used').innerHTML='<b>'+esc(s.skill)+'</b> · '+esc(s.category)+'<br>Used in: '+esc(s.used_in);
+  });
+})();
+
+/* ---------- certs ---------- */
+$('#certs').innerHTML=CERTS.map(function(c){return '<li><b><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a></b><span>'+esc(c.issuer)+'</span></li>'}).join('');
+
+/* ---------- toast + copy ---------- */
+var toastT;
+function toast(t){var el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},2200)}
+function copyMail(){
+  var txt=$('#emailText').textContent;
+  function fallback(){var r=document.createRange();r.selectNodeContents($('#emailText'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('Address selected. Press Ctrl C to copy.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Email copied')},fallback)}else fallback();
+}
+$('#copyMail').addEventListener('click',copyMail);
+
+/* ---------- command palette ---------- */
+(function(){
+  var isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'');
+  var key=isMac?'⌘ K':'Ctrl K';
+  $('#kbdHint').textContent=key;$$('.kk').forEach(function(k){k.textContent=key});
+  function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  function sql(q){go('sql');setTimeout(function(){window.__sqlExec(q)},reduce?0:350)}
+  var CMDS=[
+   {t:'Go to clinical pipeline',h:'section',f:function(){go('pipeline')}},
+   {t:'Go to synthetic data lab',h:'section',f:function(){go('lab')}},
+   {t:'Go to SQL console',h:'section',f:function(){go('sql')}},
+   {t:'Go to projects',h:'section',f:function(){go('work')}},
+   {t:'Go to experience',h:'section',f:function(){go('experience')}},
+   {t:'Go to skills',h:'section',f:function(){go('skills')}},
+   {t:'Go to recognition and community',h:'section',f:function(){go('recognition')}},
+   {t:'Go to contact',h:'section',f:function(){go('contact')}},
+   {t:'Run: where did I use SQL?',h:'sql',f:function(){sql("SELECT skill, used_in FROM skills WHERE skill = 'SQL'")}},
+   {t:'Run: NLP projects',h:'sql',f:function(){sql("SELECT name, summary FROM projects WHERE domain = 'nlp'")}},
+   {t:'Run: clinical skills',h:'sql',f:function(){sql("SELECT skill, used_in FROM skills WHERE category = 'Clinical'")}},
+   {t:'Toggle light and dark theme',h:'action',f:toggleTheme},
+   {t:'Copy email address',h:'action',f:copyMail},
+   {t:'Open LinkedIn',h:'link',f:function(){window.open('https://www.linkedin.com/in/paulibzhan/','_blank','noopener')}},
+   {t:'Open GitHub',h:'link',f:function(){window.open('https://github.com/PaulIbzhan','_blank','noopener')}},
+   {t:'Open resume (PDF)',h:'link',f:function(){window.open('paul_ibzhan_resume.pdf','_blank','noopener')}}
+  ];
+  var box=$('#cmdk'),inp=$('#cmdkInput'),list=$('#cmdkList'),shown=[],idx=0,lastFocus=null;
+  function render(){
+    var q=inp.value.trim().toLowerCase();
+    shown=CMDS.filter(function(c){return !q||c.t.toLowerCase().indexOf(q)>-1||c.h.indexOf(q)>-1});
+    idx=clamp(idx,0,Math.max(0,shown.length-1));
+    list.innerHTML=shown.length?shown.map(function(c,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===idx)+'">'+esc(c.t)+'<small>'+esc(c.h)+'</small></li>'}).join(''):'<li aria-selected="false">No match</li>';
+    var s=$('[aria-selected="true"]',list);if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});
+  }
+  function open(){lastFocus=document.activeElement;box.hidden=false;inp.value='';idx=0;render();inp.focus()}
+  function close(){box.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function pick(i){var c=shown[i];if(!c)return;close();setTimeout(c.f,30)}
+  $('#cmdBtn').addEventListener('click',open);
+  box.addEventListener('mousedown',function(e){if(e.target===box)close()});
+  list.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)pick(+li.getAttribute('data-i'))});
+  inp.addEventListener('input',function(){idx=0;render()});
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();idx=Math.min(shown.length-1,idx+1);render()}
+    else if(e.key==='ArrowUp'){e.preventDefault();idx=Math.max(0,idx-1);render()}
+    else if(e.key==='Enter'){e.preventDefault();pick(idx)}
+    else if(e.key==='Escape'){e.preventDefault();close()}
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box.hidden?open():close()}
+    else if(e.key==='Escape'&&!box.hidden){close()}
+  });
+})();
+
+/* ---------- scroll progress and active nav ---------- */
+(function(){
+  var bar=$('#prog'),links=$$('.nav a'),secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tick=false;
+  function upd(){
+    tick=false;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?clamp(window.scrollY/h,0,1):0)+')';
+    var y=window.scrollY+120,on=-1;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)on=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===on)});
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  window.addEventListener('resize',upd);upd();
+})();
+})();
+</script>
 </body>
 </html>
